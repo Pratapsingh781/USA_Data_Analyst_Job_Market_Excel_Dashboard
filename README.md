@@ -6,14 +6,15 @@ An interactive Microsoft Excel portfolio project that explores a historical samp
 
 ![USA Data Analyst Job Market Dashboard — corrected, interactive Excel report](./dashboard.png)
 
-[Download the Excel dashboard](./USA-Data-Analyst-Job-Market-Dashboard.xlsx)
+[Download the Excel dashboard](./USA-Data-Analyst-Job-Market-Dashboard.xlsx)  
+[Download the original source dataset (CSV)](./linkedin-jobs-usa.csv)
 
 ## Project Overview
 
 | Detail | Description |
 | --- | --- |
 | Tool | Microsoft Excel |
-| Data source | Provided LinkedIn USA job-posting dataset |
+| Data source | [LinkedIn USA job-posting dataset (raw CSV)](./linkedin-jobs-usa.csv) |
 | Posting-date coverage | August 12, 2022 – November 23, 2022 |
 | Original capture rows | 2,845 |
 | Distinct LinkedIn job IDs | 223 |
@@ -63,6 +64,17 @@ The project demonstrates data cleaning, duplicate identification, exploratory da
 - **November had the most captured posting dates:** 182 unique listings, compared with 40 in October and one in August. There were no September records in this dataset; this does not establish that no hiring occurred in September.
 - **Geographic precision varied:** only 136 listings supplied explicit city/state pairs. Among those pairs, Chicago, IL had nine listings; Austin, TX and New York, NY had eight each.
 - **Salary coverage was limited:** only 53 listings (23.8%) reported a range. A reliable comparable annual salary average cannot be calculated from these records.
+
+## Repository Files
+
+| File | Description |
+| --- | --- |
+| `USA-Data-Analyst-Job-Market-Dashboard.xlsx` | Corrected interactive Excel workbook with the cleaned data, full raw capture, analysis and audit sheets |
+| `linkedin-jobs-usa.csv` | Original source dataset (2,845 non-empty captured records, nine fields); retained unchanged for reproducibility |
+| `dashboard.png` | Preview of the corrected Excel dashboard |
+| `README.md` | Project documentation and methodology |
+
+The source CSV deliberately preserves repeated captures and blank lines as originally supplied. Use the **Clean Jobs** sheet, not the raw row count, for unique-posting analysis.
 
 ## Workbook Structure
 
