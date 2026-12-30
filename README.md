@@ -1,237 +1,111 @@
-# USA_Data_Analyst_Job_Market_Excel_Dashboard
-Interactive USA Data Analyst Job Market Dashboard built in Microsoft Excel using Pivot Tables, Pivot Charts, Slicers, KPI Cards, and Data Visualization.
-# 📊 Data Analyst Job Market Dashboard — USA
+# USA Data Analyst Job Market Dashboard
+
+An interactive Microsoft Excel portfolio project that explores a historical sample of US-based LinkedIn job postings. The dashboard analyzes hiring companies, work arrangements, seniority, posting activity, geographic coverage, employment types and salary-data availability.
+
+## Dashboard Preview
+
+![USA Data Analyst Job Market Dashboard — corrected, interactive Excel report](./dashboard.png)
+
+[Download the Excel dashboard](./USA-Data-Analyst-Job-Market-Dashboard.xlsx)
+
+## Project Overview
+
+| Detail | Description |
+| --- | --- |
+| Tool | Microsoft Excel |
+| Data source | Provided LinkedIn USA job-posting dataset |
+| Posting-date coverage | August 12, 2022 – November 23, 2022 |
+| Original capture rows | 2,845 |
+| Distinct LinkedIn job IDs | 223 |
+| Unique company names | 171 |
+| Data-quality checks | 26 passed |
+
+The project demonstrates data cleaning, duplicate identification, exploratory data analysis, KPI development, interactive reporting and data-quality documentation. All findings describe the supplied historical dataset, not the entire US job market.
+
+## Key Performance Indicators
+
+| Metric | Result |
+| --- | ---: |
+| Unique job postings | 223 |
+| Unique companies | 171 |
+| Remote jobs | 87 (39.0%) |
+| Hybrid jobs | 77 (34.5%) |
+| On-site jobs | 59 (26.5%) |
+| Jobs with a reported salary range | 53 (23.8%) |
+| Repeated capture rows | 2,622 (92.2% of raw captures) |
+
+## Dashboard Features
+
+- Six formula-driven KPI cards.
+- Interactive work-mode and posted-month dropdown filters.
+- Top five hiring companies and explicitly reported city/state pairs.
+- Remote, hybrid and on-site job distribution.
+- Monthly job-posting trend and seniority-level breakdown.
+- Salary-data availability, employment type, geographic precision and data-quality summaries.
+- Filterable source and clean-data tables with a separate audit and methodology sheet.
+
+## Data Cleaning and Methodology
+
+1. **Deduplication:** Extracted numeric LinkedIn job IDs from posting URLs and ignored tracking query parameters. Retained one representative record for each distinct ID. This reduced 2,845 capture rows to 223 unique listings.
+2. **Representative selection:** Where captures shared an ID, retained the record with the most criteria keys, then the longest description, then the earliest source row. Description and criteria variations were flagged and the raw captures retained for traceability.
+3. **Location classification:** Separated explicit city/state pairs, country-only locations, metropolitan areas and state/DC-only locations. Locations were not inferred where the source lacked sufficient precision.
+4. **Salary validation:** Preserved reported dollar ranges without assuming their pay frequency. Of 53 listings with reported salary ranges, 52 had unverified frequency and one had an explicitly verified hourly range. An annual average or annual salary-band distribution would therefore be misleading and is not shown.
+5. **Date and category preparation:** Standardized posting dates and work-arrangement labels and retained missing values as explicit categories rather than inventing values.
+6. **Quality assurance:** Reconciled the raw captures with the deduplicated records, verified the KPI counts and tested the dashboard filters. All 26 documented audit checks passed.
+
+## Key Findings
+
+- **Repeated captures materially inflated the source counts:** 2,622 of the 2,845 captured records corresponded to repeated job IDs (92.2%). Deduplicating by ID prevented overstating the number of unique listings.
+- **Remote was the most common reported work arrangement in the sample:** 87 of 223 unique listings (39.0%), followed by hybrid (34.5%) and on-site (26.5%).
+- **PayPal had the largest listing count among recorded company names:** 17 unique job IDs. Diverse Lynx and Insight Global each had nine.
+- **Entry-level opportunities were represented:** 60 listings were classified as entry level (26.9%); 67 were mid-senior level (30.0%).
+- **Full-time roles dominated the sample:** 172 of 223 unique listings (77.1%), compared with 47 contract listings.
+- **November had the most captured posting dates:** 182 unique listings, compared with 40 in October and one in August. There were no September records in this dataset; this does not establish that no hiring occurred in September.
+- **Geographic precision varied:** only 136 listings supplied explicit city/state pairs. Among those pairs, Chicago, IL had nine listings; Austin, TX and New York, NY had eight each.
+- **Salary coverage was limited:** only 53 listings (23.8%) reported a range. A reliable comparable annual salary average cannot be calculated from these records.
+
+## Workbook Structure
+
+| Worksheet | Purpose |
+| --- | --- |
+| **Dashboard** | Interactive KPIs, charts, filters and analytical summaries |
+| **Clean Jobs** | One representative record per distinct LinkedIn job ID |
+| **Analysis** | Formula-driven summaries, counts and dynamic rankings |
+| **Raw Capture** | All 2,845 original capture records and their relationship to the retained IDs |
+| **Audit & Method** | 26 validation checks, cleaning decisions and data limitations |
+
+## How to Use
+
+1. Download the Excel workbook and open it in Microsoft Excel.
+2. Open the **Dashboard** worksheet.
+3. Select a work mode and posting month using the two dropdowns. Select **All** to reset either filter.
+4. Use **Clean Jobs** to inspect individual listings and **Analysis** to trace chart calculations.
+5. Review **Raw Capture** and **Audit & Method** to verify source lineage, definitions and validation results.
+
+The dashboard is a fixed historical snapshot, not a live job-tracking service. If new source data is added, repeat the cleaning and ID-deduplication process and update the summary ranges before refreshing the dashboard.
+
+## Skills Demonstrated
+
+- Microsoft Excel and Excel Tables
+- Data cleaning, preprocessing and validation
+- Exploratory data analysis (EDA)
+- Conditional aggregation and lookup formulas (COUNTIF, COUNTIFS, SUMIF, INDEX/MATCH)
+- KPI design and interactive dashboard development
+- Data visualization and reporting
+- Data-quality auditing and documentation
+- Analytical problem solving
+
+## Limitations
+
+- The dataset is a historical sample with limited date coverage, not a representative census of US job openings.
+- Listings and employer names are counted as captured; company-name aliases were not normalized.
+- Location labels are source-reported, not independently geocoded.
+- Salary amounts have incomplete pay-frequency information and are not comparable on an annual basis.
+- Posting status and current availability were not verified.
 
-An interactive **Microsoft Excel Dashboard** built to analyze the Data Analyst job market in the USA. The dashboard provides insights into job postings, hiring companies, locations, work types, seniority levels, salary distribution, and hiring trends.
+## Author
 
----
+**Pratap Singh**  
+Data Analytics Portfolio
 
-## 🖼️ Dashboard Preview
-
-![Data Analyst Job Market Dashboard](dashboard.png)
-
----
-
-## 📌 Project Overview
-
-This project focuses on analyzing **Data Analyst job postings across the USA** using Microsoft Excel.
-
-Raw job posting data was transformed into an interactive dashboard using **Pivot Tables, Pivot Charts, Slicers, KPI Cards, Excel formulas, and data visualization techniques**.
-
-The dashboard helps identify hiring patterns, popular locations, work preferences, seniority requirements, salary ranges, and overall job market trends.
-
-### 📅 Dataset Period
-
-**12 August 2022 → 23 November 2022**
-
----
-
-## 📊 Key Performance Indicators
-
-![KPI Cards](kpi-cards.png)
-
-| KPI | Value |
-|---|---:|
-| 💼 Total Job Postings | 2,845 |
-| 🏢 Unique Companies | 171 |
-| 🏠 Remote Jobs | 970 |
-| 🏢 On-Site Jobs | 950 |
-| 🔄 Hybrid Jobs | 925 |
-| 💰 Average Salary | $53,215 |
-
----
-
-## 🎛️ Interactive Dashboard
-
-![Interactive Slicers](slicers.png)
-
-The dashboard includes interactive Excel Slicers that allow users to filter the analysis by:
-
-### Job Type
-- Hybrid
-- On-Site
-- Remote
-
-### Seniority Level
-- Associate
-- Entry Level
-- Executive
-- Mid-Senior Level
-- Not Applicable
-- Unknown
-
-### Month
-- August
-- October
-- November
-
-The charts and KPI cards dynamically update based on the selected filters.
-
----
-
-## 📈 Dashboard Analysis
-
-### 🏢 Top Hiring Companies
-
-The dashboard identifies the leading companies with the highest number of Data Analyst job postings, helping understand which organizations are actively hiring.
-
-### 📍 Top Locations / Cities
-
-![Hiring and Location Analysis](hiring-location-analysis.png)
-
-The location analysis highlights the areas with the highest concentration of Data Analyst opportunities.
-
-**United States** appears as the leading location in the derived City field with approximately **632 postings**.
-
-### 🌎 Work Type Analysis
-
-The dashboard compares three major work arrangements:
-
-- Remote
-- On-Site
-- Hybrid
-
-This provides an overview of how Data Analyst opportunities are distributed across different working arrangements.
-
-### 📅 Monthly Job Posting Trend
-
-The monthly trend visualization shows changes in job posting volume during the selected period, with **November recording the highest posting volume**.
-
-### 👔 Job Postings by Seniority
-
-Job postings are analyzed across different seniority levels, including:
-
-- Mid-Senior Level
-- Not Applicable
-- Associate
-- Entry Level
-- Unknown
-- Executive
-
-### 💰 Salary Distribution
-
-The salary distribution chart categorizes job postings into different salary ranges to understand the overall salary structure of the Data Analyst job market.
-
----
-
-## 💡 Key Insights
-
-![Key Insights](insights.png)
-
-The dashboard highlights several important findings:
-
-- **PayPal** leads the hiring companies with approximately **499 job postings**.
-- **United States** is the top location in the derived City field with approximately **632 postings**.
-- **Remote** is the most common work type with **970 job postings**.
-- **November** has the highest posting volume with approximately **2,276 postings**.
-- **Mid-Senior Level** has the highest number of job postings among the seniority categories.
-
----
-
-## 💰 Average Salary by Seniority
-
-| Seniority Level | Average Salary |
-|---|---:|
-| Not Applicable | $87,067 |
-| Unknown | $77,553 |
-| Mid-Senior Level | $59,457 |
-| Associate | $52,193 |
-| Entry Level | $11,090 |
-
----
-
-## 📊 Visualizations Included
-
-The dashboard contains:
-
-- 📊 Top 10 Hiring Companies
-- 📍 Top 10 Locations / Cities
-- 🍩 Remote vs On-Site vs Hybrid Analysis
-- 📈 Monthly Job Posting Trend
-- 📊 Job Postings by Seniority
-- 💰 Salary Distribution
-- 📋 Average Salary by Seniority
-- 🎯 Dynamic KPI Cards
-- 🎛️ Interactive Slicers
-- 💡 Key Insights Panel
-
----
-
-## 🛠️ Tools & Techniques Used
-
-### Tools
-- Microsoft Excel
-
-### Techniques
-- Data Cleaning
-- Data Transformation
-- Pivot Tables
-- Pivot Charts
-- Excel Slicers
-- KPI Cards
-- Excel Formulas
-- Conditional Formatting
-- Data Visualization
-- Dashboard Design
-- Business Insights
-
----
-
-## 📂 Project Structure
-
-```text
-📦 USA_Data_Analyst_Job_Market_Excel_Dashboard/
-│
-├── 📊 USA-Data-Analyst-Job-Market-Dashboard.xlsx
-├── 🖼️ dashboard.png
-├── 🖼️ kpi-cards.png
-├── 🖼️ slicers.png
-├── 🖼️ insights.png
-├── 🖼️ hiring-location-analysis.png
-└── 📄 README.md
-```
-
-🎯 Project Objective
-
-The objective of this project was to build an interactive Excel-based analytical dashboard that converts raw job posting data into meaningful and easy-to-understand insights.
-
-This project demonstrates practical skills in:
-
-Data Analysis
-Excel Dashboard Development
-Data Cleaning
-Pivot Table Analysis
-Data Visualization
-Interactive Reporting
-KPI Development
-Business Insight Generation
-📌 Key Takeaways
-
-This dashboard provides a consolidated view of the USA Data Analyst job market and helps answer questions such as:
-
-Which companies are hiring the most Data Analysts?
-Which locations have the highest number of opportunities?
-What is the distribution of Remote, On-Site, and Hybrid jobs?
-Which seniority level has the most job postings?
-How are job postings distributed across salary ranges?
-How does job posting volume change over time?
-How does average salary vary by seniority level?
-## 👨‍💻 Author
-## 👨‍💻 PRATAP SINGH RANAWAT
-
-
-## 📌 GitHub Profile: https://github.com/Pratapsingh781
-
-## ⭐ If You Like This Project
-
-If you found this project useful or interesting, consider giving the repository a ⭐.
-
-Your feedback and support are greatly appreciated!
-
-## 🙏 Thank You
-
-Thank you for taking the time to explore this project.
-
-I hope this dashboard provides a clear and useful view of the USA Data Analyst Job Market and demonstrates the practical application of Excel for data analysis and visualization.
-
-## Thank you for visiting! 🚀
+[GitHub profile](https://github.com/Pratapsingh781)
